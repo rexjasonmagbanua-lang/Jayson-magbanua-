@@ -1,0 +1,905 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarangayConnect | Information & Complaint System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #172033;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    background: #123b75;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #65d6a0;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #65d6a0;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font: inherit;
+}
+
+.btn {
+    padding: 10px 18px;
+    border-radius: 7px;
+    background: #16865b;
+    color: white;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #106b47;
+}
+
+.btn-blue {
+    background: #123b75;
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+      linear-gradient(90deg, rgba(7,35,73,.94), rgba(7,35,73,.58)),
+      url("https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&fit=crop&w=1600&q=85")
+      center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+    padding: 65px 0;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+section {
+    padding: 65px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: #123b75;
+    font-size: 30px;
+}
+
+.section-title p {
+    color: #64748b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: -35px;
+    position: relative;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #16865b;
+    font-size: 30px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0000000c;
+    border: 1px solid #e8edf5;
+}
+
+.card h3 {
+    color:#123a7654;
+    margin: 10px 0;
+}
+
+.card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.card-icon {
+    font-size: 35px;
+}
+
+.announcement {
+    border-left: 4px solid #16865b;
+    margin-bottom: 15px;
+}
+
+.announcement small {
+    color: #16865b;
+    font-weight: bold;
+}
+
+.form-box {
+    background: white;
+    padding: 30px;
+    max-width: 650px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px #00000010;
+}
+
+.form-box h3 {
+    color: #123b75;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce8;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-box .btn {
+    width: 100%;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    display: none;
+    background: #e0f7eb;
+    color: #11633d;
+}
+
+.track-result {
+    margin-top: 20px;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #fff0c2;
+    color: #795600;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.login-area {
+    background: #eaf0f8;
+}
+
+.login-box {
+    max-width: 420px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    background: #0b2850;
+    color: white;
+    padding: 35px 0;
+    text-align: center;
+}
+
+footer p {
+    color: #c5d4e8;
+    font-size: 14px;
+}
+
+footer a {
+    color: #65d6a0;
+    text-decoration: none;
+}
+
+@media(max-width: 850px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: #123b75;
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .grid, .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 380px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 45px 0;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <div class="logo">Barangay<span>Connect</span></div>
+
+        <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#announcements">Announcements</a></li>
+            <li><a href="#complaints">Complaints</a></li>
+            <li><a href="#tracking">Track Status</a></li>
+            <li><a href="#login" id="loginNav">Login</a></li>
+            <li><button class="btn hidden" id="logoutBtn">Logout</button></li>
+        </ul>
+    </div>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <h1>Welcome to BarangayConnect</h1>
+        <p>
+            Connecting residents with their barangay through
+            accessible information, public services, and
+            transparent communication.
+        </p>
+        <a href="#services">
+            <button class="btn">Explore Services</button>
+        </a>
+        <a href="#complaints">
+            <button class="btn btn-blue">Submit a Complaint</button>
+        </a>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+
+<div class="container stats">
+    <div class="stat-card">
+        <h2 id="totalComplaints">0</h2>
+        <p>Total Complaints</p>
+    </div>
+    <div class="stat-card">
+        <h2 id="pendingComplaints">0</h2>
+        <p>Pending Complaints</p>
+    </div>
+    <div class="stat-card">
+        <h2 id="resolvedComplaints">0</h2>
+        <p>Resolved Complaints</p>
+    </div>
+    <div class="stat-card">
+        <h2>24/7</h2>
+        <p>Online Information</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="container">
+        <div class="section-title">
+            <h2>About BarangayConnect</h2>
+            <p>Building a better and more connected community.</p>
+        </div>
+
+        <div class="card">
+            <h3>Our Purpose</h3>
+            <p>
+                BarangayConnect is an online information and
+                complaint management system designed to help
+                residents access barangay information, learn
+                about public services, submit concerns, and
+                monitor complaint updates.
+            </p>
+            <br>
+            <h3>Our Mission</h3>
+            <p>
+                To improve communication between barangay
+                officials and residents through a convenient,
+                organized, and accessible digital platform.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services" style="background:#eaf0f8">
+    <div class="container">
+        <div class="section-title">
+            <h2>Barangay Services</h2>
+            <p>Explore the services available to residents.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">📄</div>
+                <h3>Barangay Clearance</h3>
+                <p>Information about requesting a barangay clearance.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h3>Certificate of Residency</h3>
+                <p>Learn about residency certification requirements.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👨‍👩‍👧</div>
+                <h3>Indigency Certificate</h3>
+                <p>Information about applying for a certificate of indigency.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🚨</div>
+                <h3>Emergency Assistance</h3>
+                <p>Find information about local emergency assistance.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Community Complaints</h3>
+                <p>Submit community concerns through the complaint form.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🤝</div>
+                <h3>Community Programs</h3>
+                <p>Discover community activities and barangay programs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section id="announcements">
+    <div class="container">
+        <div class="section-title">
+            <h2>Latest Announcements</h2>
+            <p>Stay updated with barangay information.</p>
+        </div>
+
+        <div class="card announcement">
+            <small>BARANGAY NOTICE</small>
+            <h3>Welcome to BarangayConnect!</h3>
+            <p>Visit this website for barangay information and services.</p>
+        </div>
+
+        <div class="card announcement">
+            <small>COMMUNITY UPDATE</small>
+            <h3>Community Clean-Up Program</h3>
+            <p>Check with your barangay office for the next scheduled clean-up activity.</p>
+        </div>
+
+        <div class="card announcement">
+            <small>PUBLIC INFORMATION</small>
+            <h3>Barangay Office Services</h3>
+            <p>Contact the barangay office for service schedules and requirements.</p>
+        </div>
+    </div>
+</section>
+
+<!-- COMPLAINT FORM -->
+
+<section id="complaints" style="background:#eaf0f8">
+    <div class="container">
+        <div class="section-title">
+            <h2>Submit a Complaint</h2>
+            <p>Share your community concern with the barangay.</p>
+        </div>
+
+        <div class="form-box">
+            <form id="complaintForm">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="complainant"
+                    placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Number</label>
+                    <input type="tel" id="contact"
+                    placeholder="Enter your contact number"
+                    pattern="[0-9+\- ]{7,20}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Complaint Category</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option>Noise Complaint</option>
+                        <option>Community Cleanliness</option>
+                        <option>Road and Infrastructure</option>
+                        <option>Public Safety Concern</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location"
+                    placeholder="Enter location" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Complaint Details</label>
+                    <textarea id="details"
+                    placeholder="Describe your concern..."
+                    required minlength="10"></textarea>
+                </div>
+
+                <button class="btn" type="submit">
+                    Submit Complaint
+                </button>
+
+                <div class="message" id="complaintMessage"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- TRACK COMPLAINT -->
+
+<section id="tracking">
+    <div class="container">
+        <div class="section-title">
+            <h2>Track Your Complaint</h2>
+            <p>Check the current status of your submitted complaint.</p>
+        </div>
+
+        <div class="form-box">
+            <form id="trackForm">
+                <div class="form-group">
+                    <label>Complaint Reference Number</label>
+                    <input type="text" id="reference"
+                    placeholder="Example: BC-123456" required>
+                </div>
+
+                <button class="btn" type="submit">
+                    Track Complaint
+                </button>
+            </form>
+
+            <div class="track-result" id="trackResult"></div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN -->
+
+<section class="login-area" id="login">
+    <div class="container">
+        <div class="section-title">
+            <h2>Resident Login</h2>
+            <p>Login to access the demo account.</p>
+        </div>
+
+        <div class="form-box login-box" id="loginBox">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username"
+                    placeholder="Enter username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password"
+                    placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn">
+                    Login
+                </button>
+
+                <div class="message" id="loginMessage"></div>
+            </form>
+
+            <p style="margin-top:15px;font-size:13px">
+                Demo account: <b>resident</b><br>
+                Password: <b>12345</b>
+            </p>
+        </div>
+
+        <div class="form-box hidden" id="welcomeBox">
+            <h3>Welcome!</h3>
+            <p>You are successfully logged in.</p>
+            <p id="welcomeName"></p>
+            <br>
+            <button class="btn" id="logoutButton">Logout</button>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Information</h2>
+            <p>Get in touch with your barangay office.</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">📍</div>
+                <h3>Address</h3>
+                <p>Barangay Hall, Your Barangay, Philippines</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📞</div>
+                <h3>Contact Number</h3>
+                <p>Enter your official barangay contact number.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🕒</div>
+                <h3>Office Hours</h3>
+                <p>Monday to Friday. Confirm actual office hours with your barangay.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <h2>Barangay<span style="color:#65d6a0">Connect</span></h2>
+        <p>Information & Complaint Management System</p>
+        <p>© 2026 BarangayConnect. All Rights Reserved.</p>
+        <p>Serving the community through digital innovation.</p>
+    </div>
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("open");
+
+    const isOpen = navLinks.classList.contains("open");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+// COMPLAINT STORAGE
+
+function getComplaints() {
+    return JSON.parse(localStorage.getItem("bc_complaints") || "[]");
+}
+
+function saveComplaints(data) {
+    localStorage.setItem("bc_complaints", JSON.stringify(data));
+}
+
+// DASHBOARD STATISTICS
+
+function updateStatistics() {
+    const complaints = getComplaints();
+
+    document.getElementById("totalComplaints").textContent =
+        complaints.length;
+
+    document.getElementById("pendingComplaints").textContent =
+        complaints.filter(c => c.status === "Pending").length;
+
+    document.getElementById("resolvedComplaints").textContent =
+        complaints.filter(c => c.status === "Resolved").length;
+}
+
+updateStatistics();
+
+// SUBMIT COMPLAINT
+
+document.getElementById("complaintForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const complaint = {
+        reference: "BC-" + Date.now().toString().slice(-8),
+        name: document.getElementById("complainant").value.trim(),
+        contact: document.getElementById("contact").value.trim(),
+        category: document.getElementById("category").value,
+        location: document.getElementById("location").value.trim(),
+        details: document.getElementById("details").value.trim(),
+        status: "Pending",
+        date: new Date().toLocaleDateString()
+    };
+
+    const complaints = getComplaints();
+
+    complaints.push(complaint);
+    saveComplaints(complaints);
+
+    const message = document.getElementById("complaintMessage");
+
+    message.style.display = "block";
+    message.innerHTML =
+        "Complaint submitted successfully!<br>" +
+        "Your reference number is: <b>" +
+        complaint.reference + "</b>";
+
+    this.reset();
+    updateStatistics();
+});
+
+// TRACK COMPLAINT
+
+document.getElementById("trackForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const reference =
+        document.getElementById("reference").value.trim().toUpperCase();
+
+    const complaints = getComplaints();
+
+    const complaint = complaints.find(c =>
+        c.reference.toUpperCase() === reference
+    );
+
+    const result = document.getElementById("trackResult");
+
+    if (complaint) {
+        result.innerHTML = `
+            <div class="card">
+                <h3>Complaint Found</h3>
+                <p><b>Reference:</b> ${complaint.reference}</p>
+                <p><b>Category:</b> ${escapeHTML(complaint.category)}</p>
+                <p><b>Date:</b> ${complaint.date}</p>
+                <p><b>Status:</b>
+                <span class="status">${complaint.status}</span></p>
+            </div>
+        `;
+    } else {
+        result.innerHTML =
+            "<p style='color:#c0392b'>Complaint not found. Check your reference number.</p>";
+    }
+});
+
+// SAFE TEXT DISPLAY
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+// LOGIN SYSTEM - DEMONSTRATION ONLY
+
+const loginForm = document.getElementById("loginForm");
+const loginBox = document.getElementById("loginBox");
+const welcomeBox = document.getElementById("welcomeBox");
+const loginNav = document.getElementById("loginNav");
+const logoutBtn = document.getElementById("logoutBtn");
+
+function showLoggedIn(username) {
+    loginBox.classList.add("hidden");
+    welcomeBox.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+    loginNav.classList.add("hidden");
+
+    document.getElementById("welcomeName").textContent =
+        "Logged in as: " + username;
+}
+
+function logout() {
+    sessionStorage.removeItem("bc_user");
+
+    loginBox.classList.remove("hidden");
+    welcomeBox.classList.add("hidden");
+    logoutBtn.classList.add("hidden");
+    loginNav.classList.remove("hidden");
+}
+
+loginForm.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const username =
+        document.getElementById("username").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const message = document.getElementById("loginMessage");
+
+    if (username === "resident" && password === "12345") {
+
+        sessionStorage.setItem("bc_user", username);
+        message.style.display = "none";
+        showLoggedIn(username);
+
+    } else {
+        message.style.display = "block";
+        message.style.background = "#ffe4e4";
+        message.style.color = "#a32121";
+        message.textContent = "Incorrect username or password.";
+    }
+});
+
+logoutBtn.addEventListener("click", logout);
+document.getElementById("logoutButton")
+.addEventListener("click", logout);
+
+// RESTORE LOGIN SESSION
+
+const currentUser = sessionStorage.getItem("bc_user");
+
+if (currentUser === "resident") {
+    showLoggedIn(currentUser);
+}
+
+</script>
+
+</body>
+</html>
